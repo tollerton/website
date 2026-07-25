@@ -323,12 +323,12 @@ const socials = [
         }
 
         /* Fill the remaining width so the card gap stays at 24px; the ratio
-           flexes from 4:3 (height allows) up to a 16:9 cap (height-limited). */
+           flexes from 4:3 (height allows) up to an 18:9 cap (height-limited). */
         .reel video {
           aspect-ratio: 4 / 3;
           height: auto;
           width: 100%;
-          max-width: calc((100dvh - 48px) * 16 / 9);
+          max-width: calc((100dvh - 48px) * 18 / 9);
           max-height: 100%;
           border-radius: 40px;
         }

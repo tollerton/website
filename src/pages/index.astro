@@ -24,7 +24,7 @@ const socials = [
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbf9f7" />
     <meta property="og:title" content="Shaun Tollerton" />
     <meta property="og:description" content={bio} />
-    <meta property="og:image" content="https://tollerton.design/assets/showreel-poster.webp" />
+    <meta property="og:image" content="https://tollerton.design/assets/showreel-poster-v2.webp" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link
@@ -65,7 +65,7 @@ const socials = [
               ))
             }
           </nav>
-          <p class="email">heytollerton@gmail.com</p>
+          <a class="email" href="mailto:heytollerton@gmail.com">heytollerton@gmail.com</a>
         </footer>
       </div>
       <div class="reel">
@@ -75,7 +75,7 @@ const socials = [
           loop
           playsinline
           preload="metadata"
-          poster="/assets/showreel-poster.webp"
+          poster="/assets/showreel-poster-v2.webp"
           aria-label="Highlights from Shaun's design career"
         >
           <source src="/assets/showreel.webm" type="video/webm" />
@@ -115,7 +115,7 @@ const socials = [
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 8px;
+        gap: 12px;
         padding-inline: 24px;
         width: 100%;
       }
@@ -140,7 +140,7 @@ const socials = [
         font-family: 'Google Sans Flex', 'Google Sans', system-ui, sans-serif;
         font-weight: 700;
         font-stretch: 128%;
-        font-size: 17px;
+        font-size: 20px;
         line-height: 22px;
         text-align: center;
       }
@@ -322,11 +322,13 @@ const socials = [
           align-items: center;
         }
 
-        /* Largest 4:3 box that fits both the flexed width and page height. */
+        /* Fill the remaining width so the card gap stays at 24px; the ratio
+           flexes from 4:3 (height allows) up to a 16:9 cap (height-limited). */
         .reel video {
           aspect-ratio: 4 / 3;
           height: auto;
-          width: min(100%, calc((100dvh - 48px) * 4 / 3));
+          width: 100%;
+          max-width: calc((100dvh - 48px) * 16 / 9);
           max-height: 100%;
           border-radius: 40px;
         }

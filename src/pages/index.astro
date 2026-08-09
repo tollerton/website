@@ -455,6 +455,26 @@ const socials = [
           line-height: 16px;
         }
       }
+
+      /* Very short landscape (e.g. phone browser with chrome visible):
+         drop the footer, center the bio, and let the reel fill the full
+         remaining width with no ratio cap. Refines the block above. */
+      @media (orientation: landscape) and (max-height: 360px) {
+        .card {
+          justify-content: center;
+        }
+
+        .footer {
+          display: none;
+        }
+
+        .reel video {
+          aspect-ratio: auto;
+          width: 100%;
+          height: 100%;
+          max-width: none;
+        }
+      }
     </style>
   </body>
 </html>
